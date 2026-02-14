@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "invoice_id": "INV-UUID",
+    "source": {
+      "channel": "email|upload|api",
+      "source_id": "optional-message-id-or-upload-id",
+      "received_at": "ISO-8601"
+    },
+    "files": {
+      "original_pdf": {
+        "filename": "invoice.pdf",
+        "storage_path": "path/or/url",
+        "checksum_sha256": "sha256..."
+      }
+    },
+    "erp": {
+      "target": "odoo",
+      "company_id": null
+    },
+    "status": "received",
+    "version": "1.0"
+  },
+
+  "vendor": {
+    "extracted": {
+      "name": null,
+      "vat_id": null,
+      "address": null,
+      "phone": null,
+      "email": null,
+      "bank_iban": null
+    },
+    "normalized": {
+      "name": null,
+      "vat_id": null
+    },
+    "erp_match": {
+      "erp_vendor_id": null,
+      "match_method": null,
+      "match_confidence": null,
+      "candidates": []
+    }
+  },
+
+  "header": {
+    "invoice_number": null,
+    "invoice_date": null,
+    "due_date": null,
+    "currency": null,
+    "po_number": null,
+    "payment_terms": null
+  },
+
+  "totals": {
+    "subtotal": null,
+    "discount_total": null,
+    "tax_total": null,
+    "shipping_total": null,
+    "grand_total": null
+  },
+
+  "line_items": [
+    {
+      "line_no": 1,
+      "description": null,
+      "item_code": null,
+      "uom": null,
+      "quantity": null,
+      "unit_price": null,
+      "discount": null,
+      "tax_rate": null,
+      "tax_amount": null,
+      "line_total": null,
+      "confidence": {
+        "overall": null,
+        "fields": {}
+      }
+    }
+  ],
+
+  "extraction": {
+    "method": "ocr|llm|hybrid",
+    "raw_text_ref": null,
+    "raw_output_ref": null,
+    "confidence": {
+      "overall": null,
+      "fields": {}
+    },
+    "issues": []
+  },
+
+  "validation": {
+    "math_check": {
+      "status": "unknown|pass|fail",
+      "details": [],
+      "recomputed": {
+        "subtotal": null,
+        "tax_total": null,
+        "grand_total": null
+      }
+    }
+  },
+
+  "matching": {
+    "po": {
+      "po_id": null,
+      "po_number": null,
+      "fetch_status": "not_started|found|not_found|error",
+      "po_snapshot_ref": null
+    },
+    "results": {
+      "match_type": "none|2way|3way",
+      "status": "not_started|pass|fail|exception",
+      "variance": {
+        "amount_diff": null,
+        "amount_diff_pct": null,
+        "qty_issues": []
+      },
+      "reasoning": null
+    }
+  },
+
+  "exceptions": [
+    {
+      "type": "missing_po|vendor_not_found|duplicate_invoice|math_mismatch|over_tolerance|low_confidence|other",
+      "step": "wf-name",
+      "severity": "low|medium|high",
+      "message": "human readable",
+      "created_at": "ISO-8601"
+    }
+  ],
+
+  "approval": {
+    "route": {
+      "status": "not_started|routed|approved|rejected",
+      "assigned_to": null,
+      "department": null,
+      "amount_band": null,
+      "sla_due_at": null
+    },
+    "history": []
+  },
+
+  "audit_log": [
+    {
+      "timestamp": "ISO-8601",
+      "workflow": "WF-01",
+      "action": "ingestion",
+      "actor": "system|user",
+      "result": "success|fail",
+      "notes": null
+    }
+  ]
+}
